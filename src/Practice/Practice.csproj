@@ -1,4 +1,4 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
+<Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
     <OutputType>Exe</OutputType>
@@ -6,5 +6,16 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
   </PropertyGroup>
+
+  <!-- テンプレートはビルドに含めない -->
+  <ItemGroup>
+    <Compile Remove="Problems\_Template.cs" />
+    <None Include="Problems\_Template.cs" />
+  </ItemGroup>
+
+  <!-- 入力例ファイルを実行フォルダにコピーする -->
+  <ItemGroup>
+    <None Update="Inputs\**\*" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
 
 </Project>

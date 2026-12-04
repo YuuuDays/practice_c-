@@ -1,14 +1,2 @@
-﻿// 入力例を標準入力にセットして、今解いている問題を実行する
-
-class Program
-{
-    static void Main()
-    {
-        // sample入力値
-        string inputString = SampleInputs.Map1;
-        Console.SetIn(new StringReader(inputString));
-    
-        Practices.Run1();
-    }
-}
-
+﻿// ===== ここの1行だけ変えれば、解く問題を切り替えられる =====
+Runner.Run(Map2.Solve);
