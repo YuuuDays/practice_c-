@@ -5,6 +5,8 @@
 
 # dotenv files
 .env
+*.txt
+*.out
 
 # User-specific files
 *.rsuser
