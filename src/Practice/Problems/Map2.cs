@@ -2,10 +2,18 @@ public static class Map2
 {
     public static void Solve()
     {
-        var input = Console.ReadLine() ?? throw new InvalidOperationException();
-        var x = int.Parse(input.Split(' ')[0]);
-        var y = int.Parse(input.Split(' ')[1]);
+        // var input = Console.ReadLine() ?? throw new InvalidOperationException();
+        // var x = int.Parse(input.Split(' ')[0]);
+        // var y = int.Parse(input.Split(' ')[1]);
 
+        // リファクタリング
+        var input = Console.ReadLine()!
+                        .Split(' ')
+                        .Select(int.Parse)
+                        .ToArray();
+        var x = input[0];
+        var y = input[1];
+        
         string[,] jug = new string[x, y];
 
         for(int i = 0; i < x; i++)
@@ -18,22 +26,17 @@ public static class Map2
         }
 
         // 入れ替え処理
-        var anotherInput = Console.ReadLine();
-        var anotherX = int.Parse(anotherInput.Split(' ')[0]);
-        var anotherY = int.Parse(anotherInput.Split(' ')[1]);
+        var anotherInput = Console.ReadLine()!
+                        .Split(' ')
+                        .Select(int.Parse)
+                        .ToArray();
 
-        // if(jug[anotherX, anotherY] == ".")
-        // {
-        //     jug[anotherX, anotherY] = "#";
-        // }
-        // else
-        // {
-        //     jug[anotherX, anotherY] = ".";
-        // }
+        var anotherX = anotherInput[0];
+        var anotherY = anotherInput[1];
 
         // まずは対象のものだけ
         ReplaceString(jug, anotherX, anotherY);
-        
+
         // 上下左右の座標を定義
         int[] dy = {-1, 0, 1, 0};
         int[] dx = {0, 1, 0, -1};
