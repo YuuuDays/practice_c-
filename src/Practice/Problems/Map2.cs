@@ -2,10 +2,6 @@ public static class Map2
 {
     public static void Solve()
     {
-        // var input = Console.ReadLine() ?? throw new InvalidOperationException();
-        // var x = int.Parse(input.Split(' ')[0]);
-        // var y = int.Parse(input.Split(' ')[1]);
-
         // リファクタリング
         var input = Console.ReadLine()!
                         .Split(' ')
