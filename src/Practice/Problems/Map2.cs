@@ -20,7 +20,6 @@ public static class Map2
                 jug[i, j] = line[j].ToString();
             }
         }
-
         // 入れ替え処理
         var anotherInput = Console.ReadLine()!
                         .Split(' ')
